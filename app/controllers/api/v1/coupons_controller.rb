@@ -95,10 +95,13 @@ module Api
       end
 
       def coupon_params
-        permitted = params.permit(:coupon_type, details: {})
-        if permitted[:coupon_type].present?
-          permitted[:coupon_type] = permitted[:coupon_type].to_s.tr("-", "_")
+        # Accept "type" (spec) or "coupon_type"; store as coupon_type to avoid Rails STI reserved column
+        permitted = params.permit(:type, :coupon_type, details: {})
+        raw_type = permitted[:type].presence || permitted[:coupon_type].presence
+        if raw_type.present?
+          permitted[:coupon_type] = raw_type.to_s.tr("-", "_")
         end
+        permitted.delete(:type)
         permitted
       end
     end
