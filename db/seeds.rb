@@ -21,4 +21,19 @@ Coupon.create!(
   }
 )
 
+# BxGy coupon: Buy 3 of Product 1 or 2, Get 1 of Product 3 Free (Limit 2)
+Coupon.create!(
+  coupon_type: "bxgy",
+  details: {
+    "buy_products" => [
+      { "product_id" => 1, "quantity" => 3 },
+      { "product_id" => 2, "quantity" => 3 }
+    ],
+    "get_products" => [
+      { "product_id" => 3, "quantity" => 1 }
+    ],
+    "repetition_limit" => 2
+  }
+)
+
 puts "Seeded #{Coupon.count} coupon(s)."
