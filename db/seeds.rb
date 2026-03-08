@@ -12,4 +12,13 @@ Coupon.create!(
   }
 )
 
+# Product-wise coupon: 20% off on Product 1
+Coupon.create!(
+  coupon_type: "product_wise",
+  details: {
+    "product_id" => 1,
+    "discount" => 20
+  }
+)
+
 puts "Seeded #{Coupon.count} coupon(s)."

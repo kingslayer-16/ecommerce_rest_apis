@@ -1,7 +1,8 @@
 module Coupons
   class StrategyResolver
     STRATEGY_MAP = {
-      "cart_wise" => Coupons::CartWiseStrategy
+      "cart_wise" => Coupons::CartWiseStrategy,
+      "product_wise" => Coupons::ProductWiseStrategy
     }.freeze
 
     def self.resolve(coupon)
