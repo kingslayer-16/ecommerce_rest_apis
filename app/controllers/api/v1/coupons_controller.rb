@@ -3,7 +3,7 @@ module Api
     class CouponsController < ApplicationController
       skip_forgery_protection
 
-      before_action :set_coupon, only: [ :show, :update, :destroy ]
+      before_action :set_coupon, only: [ :show, :update, :destroy, :apply_coupon ]
 
       # GET /api/v1/coupons
       def index
@@ -40,6 +40,46 @@ module Api
       def destroy
         @coupon.destroy
         render json: { message: "Coupon deleted successfully" }, status: :ok
+      end
+
+      # POST /api/v1/applicable-coupons
+      def applicable_coupons
+        cart = params[:cart]
+
+        unless cart.present? && cart["items"].is_a?(Array)
+          return render json: { error: "Invalid cart format. Expected { cart: { items: [...] } }" }, status: :unprocessable_entity
+        end
+
+        applicable = Coupon.all.filter_map do |coupon|
+          strategy = Coupons::StrategyResolver.resolve(coupon)
+          next unless strategy.applicable?(cart)
+
+          {
+            coupon_id: coupon.id,
+            type: coupon.coupon_type,
+            discount: strategy.calculate_discount(cart)
+          }
+        end
+
+        render json: { applicable_coupons: applicable }, status: :ok
+      end
+
+      # POST /api/v1/apply-coupon/:id
+      def apply_coupon
+        cart = params[:cart]
+
+        unless cart.present? && cart["items"].is_a?(Array)
+          return render json: { error: "Invalid cart format. Expected { cart: { items: [...] } }" }, status: :unprocessable_entity
+        end
+
+        strategy = Coupons::StrategyResolver.resolve(@coupon)
+
+        unless strategy.applicable?(cart)
+          return render json: { error: "Coupon is not applicable to this cart" }, status: :unprocessable_entity
+        end
+
+        result = strategy.apply(cart)
+        render json: result, status: :ok
       end
 
       private
