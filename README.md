@@ -54,7 +54,7 @@ These cases were considered for a production system but omitted here for simplic
 1.  **Cart Format:** The API assumes the cart is passed in the request body as `{ "cart": { "items": [...] } }`.
 2.  **Product Metadata:** Since there is no `products` table, the API relies on the `price` provided in the request body. If a BxGy "get" product is not in the cart, we cannot calculate its discount value as we don't know its price.
 3.  **Currency:** All calculations assume a consistent currency (e.g., Rs. or USD) as provided in the price.
-4.  **Hyphenated Types:** While the internal logic uses `cart_wise`, the API supports hypocrite formats where needed through controller normalization (implemented for future compatibility).
+4.  **Hyphenated Types:** The API accepts both hyphenated and underscored coupon types (e.g. `cart-wise` or `cart_wise`). The controller normalizes hyphens to underscores before validation and persistence.
 
 ## Limitations
 

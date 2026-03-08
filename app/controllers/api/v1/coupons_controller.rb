@@ -95,7 +95,11 @@ module Api
       end
 
       def coupon_params
-        params.permit(:coupon_type, details: {})
+        permitted = params.permit(:coupon_type, details: {})
+        if permitted[:coupon_type].present?
+          permitted[:coupon_type] = permitted[:coupon_type].to_s.tr("-", "_")
+        end
+        permitted
       end
     end
   end

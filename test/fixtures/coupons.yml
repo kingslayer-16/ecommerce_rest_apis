@@ -1,0 +1,54 @@
+# Cart-wise: 10% off on carts over 100
+cart_wise_one:
+  coupon_type: cart_wise
+  details:
+    threshold: 100
+    discount: 10
+  expires_at:
+
+# Cart-wise with higher threshold (for edge case: cart total equals threshold)
+cart_wise_high:
+  coupon_type: cart_wise
+  details:
+    threshold: 500
+    discount: 15
+  expires_at:
+
+# Product-wise: 20% off on Product 1
+product_wise_one:
+  coupon_type: product_wise
+  details:
+    product_id: 1
+    discount: 20
+  expires_at:
+
+# Product-wise for product 99 (not in typical cart)
+product_wise_other:
+  coupon_type: product_wise
+  details:
+    product_id: 99
+    discount: 10
+  expires_at:
+
+# BxGy: Buy 3 of P1 or 3 of P2, Get 1 of P3 free, repetition_limit 2
+bxgy_one:
+  coupon_type: bxgy
+  details:
+    buy_products:
+      - product_id: 1
+        quantity: 3
+      - product_id: 2
+        quantity: 3
+    get_products:
+      - product_id: 3
+        quantity: 1
+    repetition_limit: 2
+  expires_at:
+
+# Expired coupon (for 410 Gone tests)
+expired_coupon:
+  coupon_type: cart_wise
+  details:
+    threshold: 50
+    discount: 5
+  expires_at: <%= 1.day.ago %>
