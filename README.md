@@ -35,13 +35,13 @@ As per the requirements, here are the cases considered, categorized by implement
     -   Sums quantities across multiple "Buy" options.
     -   Handles repetition limits (if buy 6 get 2, but limit is 1, only 1 is given).
     -   Increases item quantity in the response if the "Get" item is free.
+-   **Expiration Logic:** API filters out expired coupons in `/applicable-coupons` and rejects them in `/apply-coupon` with a 410 Gone status.
 -   **Zero/Negative Totals:** The API ensures `final_price` never goes below 0.
 -   **Non-existent Coupons:** Custom 404 handling for `/apply-coupon/{id}`.
 
 ### 2. Cases Thought Of (Unimplemented)
 These cases were considered for a production system but omitted here for simplicity/time:
 -   **Coupon Stacking:** Currently, only one coupon can be applied via `/apply-coupon/{id}`. A "Best Coupon" logic could be added to `/applicable-coupons` to suggest the highest discount.
--   **Expiration Dates:** Added DB support (`expires_at`), but logic to filter expired coupons in the resolver is not fully active.
 -   **Usage Limits:** "Only valid for first 100 users" or "One use per customer". This would require a `coupon_usages` table.
 -   **Maximum Discount Caps:** Cart-wise coupons often have a "10% off up to ₹500" rule.
 -   **Minimum Quantity per Item:** "Buy at least 5 of X to get 10% off X".

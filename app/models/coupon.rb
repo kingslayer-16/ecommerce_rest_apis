@@ -1,6 +1,8 @@
 class Coupon < ApplicationRecord
   COUPON_TYPES = %w[cart_wise product_wise bxgy].freeze
 
+  scope :active, -> { where("expires_at IS NULL OR expires_at > ?", Time.current) }
+
   validates :coupon_type, presence: true, inclusion: { in: COUPON_TYPES }
   validates :details, presence: true
 

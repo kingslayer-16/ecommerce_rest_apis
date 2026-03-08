@@ -50,7 +50,7 @@ module Api
           return render json: { error: "Invalid cart format. Expected { cart: { items: [...] } }" }, status: :unprocessable_entity
         end
 
-        applicable = Coupon.all.filter_map do |coupon|
+        applicable = Coupon.active.filter_map do |coupon|
           strategy = Coupons::StrategyResolver.resolve(coupon)
           next unless strategy.applicable?(cart)
 
@@ -76,6 +76,10 @@ module Api
 
         unless strategy.applicable?(cart)
           return render json: { error: "Coupon is not applicable to this cart" }, status: :unprocessable_entity
+        end
+
+        if @coupon.expires_at.present? && @coupon.expires_at < Time.current
+          return render json: { error: "Coupon has expired" }, status: :gone
         end
 
         result = strategy.apply(cart)
